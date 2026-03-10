@@ -49,6 +49,7 @@ gcloud storage ls -a gs://$BUCKET_NAME/a.txt
 nano life2.json
 
 #For setting 3 version in lifecycle
+
 {
   "rule": [
 	{
@@ -60,3 +61,10 @@ nano life2.json
 gsutil lifecycle set life2.json gs://$BUCKET_NAME
 
 # Lab 2: Cloud Storage Assignment
+
+Complete below assignment Objective using CLI:
+1. Create bucket which enables versioning, storage class as standard and enforce
+uniform access bucket list
+2. Set lifecycle to set storage class to nearline after 30 days is live is true. And keep
+only 3 versions of the files.
+3. Delete the bucket once done.
