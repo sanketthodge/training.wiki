@@ -58,6 +58,7 @@ nano life2.json
 	}
   ]
 }
+
 gsutil lifecycle set life2.json gs://$BUCKET_NAME
 
 # Lab 2: Cloud Storage Assignment
