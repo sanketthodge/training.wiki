@@ -45,3 +45,18 @@ gsutil versioning get gs://$BUCKET_NAME
 gcloud storage cp -v a.txt gs://$BUCKET_NAME
 
 gcloud storage ls -a gs://$BUCKET_NAME/a.txt
+
+nano life2.json
+
+#For setting 3 version in lifecycle
+{
+  "rule": [
+	{
+  	"action": { "type": "Delete" },
+  	"condition": { "isLive": false, "numNewerVersions": 3 }
+	}
+  ]
+}
+gsutil lifecycle set life2.json gs://$BUCKET_NAME
+
+# Lab 2: Cloud Storage Assignment
