@@ -35,3 +35,13 @@ nano life.json
 gsutil lifecycle set life.json gs://$BUCKET_NAME
 
 gsutil lifecycle get gs://$BUCKET_NAME
+
+gsutil versioning get gs://$BUCKET_NAME
+
+gsutil versioning set on gs://$BUCKET_NAME
+
+gsutil versioning get gs://$BUCKET_NAME
+
+gcloud storage cp -v a.txt gs://$BUCKET_NAME
+
+gcloud storage ls -a gs://$BUCKET_NAME/a.txt
