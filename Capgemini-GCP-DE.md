@@ -18,3 +18,20 @@ gsutil acl ch -u AllUsers:R gs://$BUCKET_NAME/a.txt
 
 gsutil acl get gs://$BUCKET_NAME/a.txt
 
+gsutil lifecycle get gs://$BUCKET_NAME
+
+nano life.json
+
+{
+    "rule":
+    [
+        {
+                "action": {"type": "Delete"},
+                "condition": {"age": 31}
+        }
+    ]
+}
+
+gsutil lifecycle set life.json gs://$BUCKET_NAME
+
+gsutil lifecycle get gs://$BUCKET_NAME
