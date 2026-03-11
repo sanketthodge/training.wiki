@@ -69,3 +69,32 @@ uniform access bucket list
 2. Set lifecycle to set storage class to nearline after 30 days is live is true. And keep
 only 3 versions of the files.
 3. Delete the bucket once done.
+
+gcloud storage buckets create gs://$BUCKET_NAME --default-storage-class=STANDARD
+--location=US --uniform-bucket-level-access
+
+
+gsutil versioning set on gs://$BUCKET_NAME
+
+{
+"rule": [
+{
+"action": {
+"type": "SetStorageClass",
+"storageClass": "NEARLINE"
+},
+"condition": {
+"age": 30
+}
+},
+{
+"action": {"type": "Delete"},
+"condition": {
+
+"numNewerVersions": 3,
+"isLive": false
+}
+}
+]
+}
+
