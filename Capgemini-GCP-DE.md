@@ -98,3 +98,45 @@ gsutil versioning set on gs://$BUCKET_NAME
 ]
 }
 
+# Lab 3: Federated Queries
+Create Spreadsheet > with 3 columns - similar to one below
+
+https://docs.google.com/spreadsheets/d/1tQ024y8BZvuRjBhxQ3FLUp0gyPeqeA1KkFCLlUYbMe0/edit?usp=sharing
+
+Create table in BQ - select Google Drive - Spreadsheet - 
+Create table > Drive > Spreadsheet > add columns names > adv > 1 row as header > create
+
+select * from `sankettraining-0.sanket_capgemini.language`
+
+# Lab 4: DLP API
+https://cloud.google.com/dlp/demo/#!/ 
+Lab 5: Loading Data to BQ
+
+Create table in BQ > Load from local > run query in BQ
+
+SELECT
+  *
+FROM
+  sanketkpmg.2018trips
+ORDER BY
+  fare_amount DESC
+LIMIT  5
+
+bq load \
+--source_format=CSV \
+--autodetect \
+--noreplace  \
+sanket.2018trips \
+gs://sanket-kpmg-de/nyc_tlc_yellow_trips_2018_subset_1.csv
+
+CREATE TABLE
+  sanketkpmg.january_trips AS
+SELECT
+  *
+FROM
+  sanketkpmg.2018trips
+WHERE
+  EXTRACT(Month
+  FROM
+	pickup_datetime)=1;
+
