@@ -110,7 +110,8 @@ select * from `sankettraining-0.sanket_capgemini.language`
 
 # Lab 4: DLP API
 https://cloud.google.com/dlp/demo/#!/ 
-Lab 5: Loading Data to BQ
+
+# Lab 5: Loading Data to BQ
 
 Create table in BQ > Load from local > run query in BQ
 
@@ -140,3 +141,10 @@ WHERE
   FROM
 	pickup_datetime)=1;
 
+# Lab 6: 
+
+Objective 1: Analyze weather data from the `bigquery-public-data.ghcn_d.ghcnd_2015` dataset to find the average temperature for each station.
+
+Objective 2: Analyze the Citibike trip data to find the average trip duration for each day of the week using the `bigquery-public-data.new_york_citibike.citibike_trips` dataset.
+
+Objective 3: Combine Citibike trip data and station data to find the top 5 stations with the longest average trip durations.
