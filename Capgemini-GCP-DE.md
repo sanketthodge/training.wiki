@@ -171,6 +171,7 @@ ORDER BY
  day_of_week;
 
 Objective 3: Combine Citibike trip data and station data to find the top 5 stations with the longest average trip durations.
+
 SELECT t.start_station_name, s.name AS station_name, AVG(t.tripduration)/60.0 AS avg_trip_duration
 FROM `bigquery-public-data.new_york_citibike.citibike_trips` t
 JOIN `bigquery-public-data.new_york_citibike.citibike_stations` s ON t.start_station_name = s.name
