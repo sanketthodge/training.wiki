@@ -145,6 +145,35 @@ WHERE
 
 Objective 1: Analyze weather data from the `bigquery-public-data.ghcn_d.ghcnd_2015` dataset to find the average temperature for each station.
 
+SELECT
+ id,
+ AVG(value / 10) AS avg_temperature
+FROM
+ `bigquery-public-data.ghcn_d.ghcnd_2015`
+WHERE
+ element = 'TAVG'
+GROUP BY
+ id
+ORDER BY
+ avg_temperature DESC
+LIMIT 10;
+
 Objective 2: Analyze the Citibike trip data to find the average trip duration for each day of the week using the `bigquery-public-data.new_york_citibike.citibike_trips` dataset.
 
+SELECT
+ EXTRACT(DAYOFWEEK FROM starttime) AS day_of_week,
+ AVG(tripduration / 60) AS avg_trip_duration_minutes
+FROM
+ `bigquery-public-data.new_york_citibike.citibike_trips`
+GROUP BY
+ day_of_week
+ORDER BY
+ day_of_week;
+
 Objective 3: Combine Citibike trip data and station data to find the top 5 stations with the longest average trip durations.
+SELECT t.start_station_name, s.name AS station_name, AVG(t.tripduration)/60.0 AS avg_trip_duration
+FROM `bigquery-public-data.new_york_citibike.citibike_trips` t
+JOIN `bigquery-public-data.new_york_citibike.citibike_stations` s ON t.start_station_name = s.name
+GROUP BY station_name, s.short_name, t.start_station_name
+ORDER BY avg_trip_duration DESC
+LIMIT 5;
