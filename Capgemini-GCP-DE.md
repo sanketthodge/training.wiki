@@ -141,7 +141,7 @@ WHERE
   FROM
 	pickup_datetime)=1;
 
-# Lab 6: 
+# Lab 6: BQ Assignment
 
 Objective 1: Analyze weather data from the `bigquery-public-data.ghcn_d.ghcnd_2015` dataset to find the average temperature for each station.
 
