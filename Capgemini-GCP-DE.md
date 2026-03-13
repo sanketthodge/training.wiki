@@ -222,21 +222,42 @@ WHERE date_formatted = '2018-07-08';
 Step 1: Load Data
 Create a table named: YOURNAME_pageviews
 Dataset name: name given by you
-
-Source file: gs://cloud-samples-data/third-party/wikimedia/pageviews/pageviews-20190410-140000.gz
-
+Source file: gs://cloud-samples-data/third-party/wikimedia/pageviews/[pageviews-20190410-140000.gz](http://pageviews-20190410-140000.gz/)
 Schema: wiki,title,requests:integer,zero:integer
-
-Step 2: Analyze Total Wikimedia Views (2–3 PM, April 10, 2019)
-Write and execute a SQL query in BigQuery to compute the total number of pageviews during this time window.
-
-Step 3: Analyze English Language Wikipedia Views
-Find how many views came from the English version of Wikipedia.
-
-Step 4: Find Trending Titles Matching a Pattern
-List English Wikipedia pages whose titles match the pattern *“Red.t” (e.g., “Reddit”) and order them by popularity.
-
-Step 5: Clean Up
-Remove/delete the table after completing the assignment to avoid unnecessary storage costs
+bq load \
+  --source_format CSV \
+  --field_delimiter " " \
+  --allow_jagged_rows \
+  --quote "" \
+  --max_bad_records 3 \
+sankettraining-0:sanket_capgemini.pageviews_20190410_140000 \
+  gs://cloud-samples-data/third-party/wikimedia/pageviews/pageviews-20190410-140000.gz \
+  wiki,title,requests:integer,zero:integer
 
 
+Step 2: Analyze Total Wikimedia Views (2–3 PM, April 10, 2019) Write and execute a SQL query in BigQuery to compute the total number of pageviews during this time window.
+bq query --use_legacy_sql=false "
+SELECT SUM(requests) AS total_pageviews
+FROM \`sankettraining-0.sanket_capgemini.pageviews_20190410_140000\`"
+
+
+Step 3: Analyze English Language Wikipedia Views Find how many views came from the English version of Wikipedia.
+bq query --use_legacy_sql=false "
+SELECT SUM(requests) AS english_pageviews
+FROM \`sankettraining-0.sanket_capgemini.pageviews_20190410_140000\`
+WHERE wiki = 'en' "
+
+
+Step 4: Find Trending Titles Matching a Pattern List English Wikipedia pages whose titles match the pattern *“Red.t” (e.g., “Reddit”) and order them by popularity.
+bq query --use_legacy_sql=false "
+SELECT title, requests
+FROM \`sankettraining-0.sanket_capgemini.pageviews_20190410_140000\`
+WHERE wiki = 'en'
+  AND REGEXP_CONTAINS(title, r'^Red.t')
+ORDER BY requests DESC
+"
+
+
+Step 5: Clean Up Remove the dataset after completing the assignment to avoid unnecessary storage costs
+
+bq rm -f -t sankettraining-0:sanket_capgemini.pageviews_20190410_140000
