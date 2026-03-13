@@ -224,6 +224,7 @@ Create a table named: YOURNAME_pageviews
 Dataset name: name given by you
 
 Source file: gs://cloud-samples-data/third-party/wikimedia/pageviews/pageviews-20190410-140000.gz
+
 Schema: wiki,title,requests:integer,zero:integer
 
 Step 2: Analyze Total Wikimedia Views (2–3 PM, April 10, 2019)
