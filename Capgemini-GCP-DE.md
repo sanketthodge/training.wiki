@@ -237,6 +237,6 @@ Step 4: Find Trending Titles Matching a Pattern
 List English Wikipedia pages whose titles match the pattern *“Red.t” (e.g., “Reddit”) and order them by popularity.
 
 Step 5: Clean Up
-Remove the dataset after completing the assignment to avoid unnecessary storage costs
+Remove/delete the table after completing the assignment to avoid unnecessary storage costs
 
 
