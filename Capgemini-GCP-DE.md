@@ -178,3 +178,64 @@ JOIN `bigquery-public-data.new_york_citibike.citibike_stations` s ON t.start_sta
 GROUP BY station_name, s.short_name, t.start_station_name
 ORDER BY avg_trip_duration DESC
 LIMIT 5;
+
+# Lab 7: BQ Partioning
+
+SELECT DISTINCT
+  fullVisitorId,
+  date,
+  city,
+  pageTitle
+FROM `data-to-insights.ecommerce.all_sessions_raw`
+WHERE date = '20170708'
+LIMIT 5;
+
+SELECT DISTINCT
+  fullVisitorId,
+  date,
+  city,
+  pageTitle
+FROM `data-to-insights.ecommerce.all_sessions_raw`
+WHERE date = '20180708'
+LIMIT 5;
+
+CREATE OR REPLACE TABLE sanket_capgemini.partition_by_day
+PARTITION BY date_formatted
+OPTIONS(
+   description="a table partitioned by date"
+) AS
+SELECT DISTINCT
+PARSE_DATE("%Y%m%d", date) AS date_formatted,
+fullvisitorId
+FROM `data-to-insights.ecommerce.all_sessions_raw`;
+
+SELECT *
+FROM `sanket_capgemini.partition_by_day`
+WHERE date_formatted = '2016-08-01';
+
+SELECT *
+FROM `sanket_capgemini.partition_by_day`
+WHERE date_formatted = '2018-07-08';
+
+# Lab 8: BQ CLI Load Assignment
+
+Step 1: Load Data
+Create a table named: YOURNAME_pageviews
+Dataset name: name given by you
+
+Source file: gs://cloud-samples-data/third-party/wikimedia/pageviews/pageviews-20190410-140000.gz
+Schema: wiki,title,requests:integer,zero:integer
+
+Step 2: Analyze Total Wikimedia Views (2–3 PM, April 10, 2019)
+Write and execute a SQL query in BigQuery to compute the total number of pageviews during this time window.
+
+Step 3: Analyze English Language Wikipedia Views
+Find how many views came from the English version of Wikipedia.
+
+Step 4: Find Trending Titles Matching a Pattern
+List English Wikipedia pages whose titles match the pattern *“Red.t” (e.g., “Reddit”) and order them by popularity.
+
+Step 5: Clean Up
+Remove the dataset after completing the assignment to avoid unnecessary storage costs
+
+
